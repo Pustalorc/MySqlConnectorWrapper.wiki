@@ -1,0 +1,18 @@
+To effectively import the library into your GitHub project you'll want to run the standard `git clone` procedure.
+
+Once you have done so, you will want to run the following commands:
+
+```
+git submodule add https://github.com/Pustalorc/MySqlConnectorWrapper
+git submodule init
+git submodule update
+```
+
+For any future updates when using this method, simply run:
+
+`git submodule update --remote`
+
+To retrieve the latest commit from this repository.
+
+
+When you commit and later push your project to github, you will see a reference folder to this repository and the specific commit in which you added it at.
