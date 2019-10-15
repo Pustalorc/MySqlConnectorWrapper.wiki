@@ -1,4 +1,4 @@
-First of all, either get a copy of the library from the [releases](https://github.com/Pustalorc/MySqlConnectorWrapper/releases) or use [this other wiki page](Import.md) to import it into your repository.
+First of all, either get a copy of the library from the [releases](https://github.com/Pustalorc/MySqlConnectorWrapper/releases) or use [this other wiki page](https://github.com/Pustalorc/MySqlConnectorWrapper/wiki/Import) to import it into your repository.
 
 
 Once you have the library on your project and referenced, you will start using it, and here's where the fun begins.
