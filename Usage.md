@@ -28,7 +28,7 @@ public class DatabaseConfig : IConnectorConfiguration
 ```
 (Note: The properties can have `set;` added if you wish to be able to modify them and use them as real configuration in terms of it being in a configuration file, otherwise, setting the defaults and leaving it with `get;` only will be fine.)
 
-You can also find another example configuration [here](https://github.com/Pustalorc/MySqlConnectorWrapper/blob/master/Configuration/DefaultConnectorConfiguration.cs).
+You can also find another example configuration [here](https://github.com/Pustalorc/MySqlConnectorWrapper/blob/master/MySqlConnectorWrapper/Configuration/DefaultConnectorConfiguration.cs).
 
 
 Once you have a default configuration and you think you are ready to move on, you can then start creating your own `Database` class.
