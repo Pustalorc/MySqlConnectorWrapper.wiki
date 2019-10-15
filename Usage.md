@@ -110,12 +110,12 @@ public class Database : ConnectorWrapper<DatabaseConfig>
 
 	public void AddNewRow()
 	{
-		RequestQueryExecute(new Query("INSERT INTO `Table` (`Id`) VALUES(0);", EQueryType.NonQuery));
+		RequestQueryExecute(false, new Query("INSERT INTO `Table` (`Id`) VALUES(0);", EQueryType.NonQuery));
 	}
 
 	public int GetRow()
 	{
-		RequestQueryExecute(new Query("SELECT * FROM `Table`;", EQueryType.Scalar, output => return output.Output))
+		RequestQueryExecute(false, new Query("SELECT * FROM `Table`;", EQueryType.Scalar, output => return output.Output))
 	}
 }
 ```
@@ -125,5 +125,7 @@ Finally, if your query uses `MySqlParameter`s, you can insert them with the quer
 For example:
 
 ```C#
-RequestQueryExecute(new Query("INSERT INTO `Table` (`Id`) VALUES(@id);", EQueryType.NonQuery, queryParameters: new MySqlParameter("@id", 0)));
+RequestQueryExecute(false, new Query("INSERT INTO `Table` (`Id`) VALUES(@id);", EQueryType.NonQuery, queryParameters: new MySqlParameter("@id", 0)));
 ```
+
+You may be asking what `RequestQueryExecute()`'s first argument is, well it is meant to determine if all of the passed queries within that single method call should be executed all at the same time (within the same transaction).
