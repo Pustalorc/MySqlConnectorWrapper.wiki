@@ -6,6 +6,6 @@ This library was created with Queueing and Caching of queries in mind, in order 
 
 In this wiki, you will be able to find the following:
 
-[How to use the library](Usage)
+[How to use the library](https://github.com/Pustalorc/MySqlConnectorWrapper/wiki/Usage)
 
-[How to effectively import the library into your own github project](Import)
+[How to effectively import the library into your own github project](https://github.com/Pustalorc/MySqlConnectorWrapper/wiki/Import)
