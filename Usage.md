@@ -38,9 +38,9 @@ This class will serve as another layer of wrapping, one that will check data aga
 ```C#
 public class Database : ConnectorWrapper<DatabaseConfig>
 {
-	public Database(DatabaseConfig config) : base(config)
-	{
-	}
+    public Database(DatabaseConfig config) : base(config)
+    {
+    }
 }
 ```
 
@@ -51,17 +51,17 @@ Here's an example on how that should look like and work:
 ```C#
 public class Database : ConnectorWrapper<DatabaseConfig>
 {
-	public Database(DatabaseConfig config) : base(config)
-	{
-		Schema();
-	}
-
-	private void Schema()
+    public Database(DatabaseConfig config) : base(config)
     {
-		var output = ExecuteQuery(new Query("SHOW TABLES LIKE 'Table';", EQueryType.Scalar));
-		if (output.Output != null) return;
-		
-		ExecuteQuery(new Query("CREATE TABLE `Table` (`Id` INT NOT NULL, PRIMARY KEY (`Id`));", EQueryType.NonQuery));
+        Schema();
+    }
+
+    private void Schema()
+    {
+        var output = ExecuteQuery(new Query("SHOW TABLES LIKE 'Table';", EQueryType.Scalar));
+        if (output.Output != null) return;
+
+        ExecuteQuery(new Query("CREATE TABLE `Table` (`Id` INT NOT NULL, PRIMARY KEY (`Id`));", EQueryType.NonQuery));
     }
 }
 ```
@@ -75,48 +75,48 @@ Note that if any query needs to be cached or its result is needed, the `Callback
 ```C#
 public class Database : ConnectorWrapper<DatabaseConfig>
 {
-	public List<int> Rows;
+    public List<int> Rows;
 
-	public Database(DatabaseConfig config) : base(config)
-	{
-		Schema();
-
-		ExecuteQuery(new Query("SELECT * FROM `Table`;", EQueryType.Reader, FillRows, true));
-	}
-
-	private void Schema()
+    public Database(DatabaseConfig config) : base(config)
     {
-		var output = ExecuteQuery(new Query("SHOW TABLES LIKE 'Table';", EQueryType.Scalar));
-		if (output.Output != null) return;
-		
-		ExecuteQuery(new Query("CREATE TABLE `Table` (`Id` INT NOT NULL, PRIMARY KEY (`Id`));", EQueryType.NonQuery));
+        Schema();
+
+        ExecuteQuery(new Query("SELECT * FROM `Table`;", EQueryType.Reader, FillRows, true));
     }
 
-	private void FillRows(QueryOutput output)
-	{
-		var newRows = new List<int>();
+    private void Schema()
+    {
+        var output = ExecuteQuery(new Query("SHOW TABLES LIKE 'Table';", EQueryType.Scalar));
+        if (output.Output != null) return;
+	
+        ExecuteQuery(new Query("CREATE TABLE `Table` (`Id` INT NOT NULL, PRIMARY KEY (`Id`));", EQueryType.NonQuery));
+    }
+
+    private void FillRows(QueryOutput output)
+    {
+        var newRows = new List<int>();
         if (output.Query.QueryType != EQueryType.Reader) return;
 
         var outputReader = (List<Row>) output.Output;
         foreach (var row in outputReader)
         {
             var id = row["Id"].ToString();
-			if (!int.TryParse(id, out var rowId)) rowId = -1;
-			newRows.Add(rowId);
+            if (!int.TryParse(id, out var rowId)) rowId = -1;
+            newRows.Add(rowId);
         }
 
         Rows = newRows;
-	}
+    }
 
-	public void AddNewRow()
-	{
-		RequestQueryExecute(false, new Query("INSERT INTO `Table` (`Id`) VALUES(0);", EQueryType.NonQuery));
-	}
+    public void AddNewRow()
+    {
+        RequestQueryExecute(false, new Query("INSERT INTO `Table` (`Id`) VALUES(0);", EQueryType.NonQuery));
+    }
 
-	public int GetRow()
-	{
-		RequestQueryExecute(false, new Query("SELECT * FROM `Table`;", EQueryType.Scalar, output => return output.Output))
-	}
+    public int GetRow()
+    {
+        RequestQueryExecute(false, new Query("SELECT * FROM `Table`;", EQueryType.Scalar, output => return output.Output))
+    }
 }
 ```
 
