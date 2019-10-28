@@ -1,4 +1,4 @@
-To effectively import the library into your GitHub project you'll want to run the standard `git clone` procedure.
+To effectively import the library into your project you'll want to make sure that your project is a git project.
 
 Once you have done so, you will want to run the following commands from within the cloned repository:
 
